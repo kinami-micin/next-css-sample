@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# next-css-sample
 
-## Getting Started
+## プロジェクトの目的
 
-First, run the development server:
+このプロジェクトは、テーブルの下部を隠し、「すべて表示／閉じる」ボタンでテーブル全体の表示・非表示を切り替えるUIサンプルを提示することを目的としています。
+
+![next-css-sample](./docs/images/next-css-sample.png)
+
+## 使用技術
+
+- Next.js (App Router)
+- React
+- TypeScript
+- Tailwind CSS
+
+## コードのポイント
+
+- テーブル下部を `mask-image` と `overflow-hidden` でグラデーション状に隠し、ボタンで高さ制限のON/OFFを切り替えています。
+- ボタンは横幅いっぱい・角丸・ボーダー付きで、押すたびに「すべて表示」と「閉じる」がトグルします。
+- クライアントコンポーネント（`"use client"`）として実装し、`useState` で表示状態を管理しています。
+- Tailwind CSSのユーティリティクラスでデザインを簡潔に記述しています。
+
+1.  **高さの固定と`overflow-hidden`**: 外側の`div`で高さを600pxに固定し、`overflow-hidden`を設定することで、テーブル全体がその高さに収まるように「切り取られます」。
+2.  **`mask-image`によるグラデーション**: `mask-image`プロパティは、要素の可視領域を定義します。`linear-gradient`を使って上から80%は完全に可視（`black`）、そこから下20%は徐々に不可視（`transparent`）になるグラデーションを適用します。これにより、テーブルの下端が自然にフェードアウトするような視覚効果が生まれます。
+
+
+---
+
+開発サーバー起動:
 
 ```bash
 npm run dev
-# or
+# または
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+ブラウザで [http://localhost:3000](http://localhost:3000) を開いて動作を確認できます。
